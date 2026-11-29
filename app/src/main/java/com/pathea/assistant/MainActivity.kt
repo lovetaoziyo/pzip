@@ -38,6 +38,9 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         credentialStore = CredentialStore(this)
 
+        // 启动时检查配置文件更新（后台拉取+解密+应用）
+        lifecycleScope.launch { ConfigUpdater.checkUpdate(this@MainActivity) }
+
         val savedUser = credentialStore.username()
         val savedPass = credentialStore.password()
         credentialsSaved = savedUser != null && savedPass != null
